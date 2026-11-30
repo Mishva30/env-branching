@@ -8,6 +8,8 @@ app.use(express.json());
 app.get('/health', (req, res) => res.json({ status: 'ok', env: config.env }));
 app.use('/books', bookRoutes);
 
+app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
+
 app.use((err, req, res, next) => {
   if (err.name === 'ValidationError' || err.name === 'CastError') {
     return res.status(400).json({ error: err.message });
