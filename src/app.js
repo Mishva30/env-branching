@@ -6,7 +6,7 @@ const app = express();
 app.use(express.json());
 
 app.get('/health', (req, res) => res.json({ status: 'ok', env: config.env }));
-app.use('/books', bookRoutes);
+app.use('/api/books', bookRoutes);
 
 app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
 
